@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATD — aitrenddaily.kr 자료실</title>
+<meta name="description" content="릴스에서 본 AI·대학생 생산성 팁을 프롬프트째로 모아 둔 자료실. 카드를 누르고 복사해서 바로 붙여넣으세요.">
+<meta name="theme-color" content="#0B0F17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ATD — aitrenddaily.kr 자료실">
+<meta property="og:description" content="릴스에서 본 그 AI 팁, 여기서 바로 복붙해요.">
+<meta property="og:image" content="assets/thumbs/reel-face.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236E8BFF'/%3E%3Cpath d='M9.4 23 16 9l6.6 14h-3.5l-1.2-2.7h-3.8L13 23H9.4z' fill='%230B0F17'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="ATD 홈">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path d="M5.6 18 12 5.4 18.4 18h-3.1l-1-2.2h-4.6L8.7 18H5.6z" fill="currentColor"/></svg>
+      </span>
+      <span class="wordmark">ATD</span>
+    </a>
+    <nav class="links" aria-label="채널 바로가기">
+      <a href="https://blog.naver.com/aitrenddaily" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9h2l3 4.4V9h2v6h-2l-3-4.4V15h-2z" fill="currentColor"/></svg>
+        블로그</a>
+      <a href="https://www.instagram.com/aitrenddaily.kr/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.7" cy="7.3" r="1.1" fill="currentColor"/></svg>
+        인스타</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>릴스에서 본 그 AI 팁,<br>여기서 바로 복붙해요</h1>
+    <p class="hero-sub">매일 저녁 6시, AI 툴 하나. 릴스에 나온 프롬프트·링크·체크리스트를 카드로 모아 뒀어요. 카드를 누르면 바로 복사됩니다.</p>
+
+    <div class="searchwrap">
+      <div class="search">
+        <svg class="s-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="툴 이름이나 상황으로 찾기 (예: 면접)" autocomplete="off" spellcheck="false" aria-label="자료 검색">
+        <button class="s-clear" id="clear" type="button" aria-label="검색어 지우기" hidden>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <kbd class="s-key" aria-hidden="true">/</kbd>
+      </div>
+    </div>
+
+    <div class="filterbar">
+      <div class="chips" id="chips" role="tablist" aria-label="카테고리"></div>
+      <p class="count" id="count">자료 18편 · 프리미엄 2</p>
+    </div>
+  </section>
+
+  <section class="grid" id="grid" aria-label="자료 목록"></section>
+
+  <div class="empty" id="empty" hidden>
+    <p>찾는 자료가 없어요.</p>
+    <button type="button" class="btn ghost" id="reset">전체 보기</button>
+  </div>
+
+  <section class="follow">
+    <p class="kicker">릴스 보고 오셨나요?</p>
+    <h2>매일 저녁 6시, 새 툴 하나.</h2>
+    <p class="follow-copy">릴스에 없는 실행 자료는 댓글 키워드로 보내 드려요. 놓친 편은 프로필에서 이어 보세요.</p>
+    <div class="follow-actions">
+      <a class="btn primary" href="https://www.instagram.com/aitrenddaily.kr/" target="_blank" rel="noopener">인스타그램 팔로우</a>
+      <a class="btn ghost" href="https://blog.naver.com/aitrenddaily" target="_blank" rel="noopener">블로그에서 보기</a>
+    </div>
+  </section>
+
+  <section class="tools">
+    <div class="section-head">
+      <h2>지금 쓰기 좋은 툴</h2>
+      <p>카드에 나온 툴만 골랐어요 · 전부 무료로 시작합니다</p>
+    </div>
+    <ul class="tool-list" id="tools"></ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">ATD · aitrenddaily</p>
+    <p class="footer-note">릴스와 블로그에 나온 내용을 다시 쓰기 좋게 정리한 페이지입니다. 요금·기한·한도는 바뀌니 결제·신청 화면에서 한 번 더 확인하세요. 프리미엄(PRO) 카드는 운영자가 직접 만든 별도 유료 자료입니다.</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/aitrenddaily.kr/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://blog.naver.com/aitrenddaily" target="_blank" rel="noopener">블로그</a>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="sheet-close" id="mClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="sheet-head">
+      <img id="mImage" class="sheet-thumb" alt="" width="720" height="1280">
+      <div class="sheet-headtext">
+        <div class="m-meta">
+          <span class="m-kind" id="mKind"></span>
+          <span class="m-dot" aria-hidden="true">·</span>
+          <span id="mDate"></span>
+          <span class="m-note" id="mNote" hidden></span>
+        </div>
+        <h2 id="mTitle"></h2>
+      </div>
+    </div>
+
+    <div class="sheet-body">
+
+      <ul class="m-summary" id="mSummary"></ul>
+
+      <div class="m-contents" id="mContents" hidden>
+        <span class="m-block-label">구성품 목차</span>
+        <ul class="m-contents-list" id="mContentsList"></ul>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-head">
+          <span id="mCopyLabel">바로 복붙</span>
+          <button class="copy-btn" id="mCopy" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 6.5V5.6A2.6 2.6 0 0 0 12.4 3H6.6A2.6 2.6 0 0 0 4 5.6v5.8A2.6 2.6 0 0 0 6.6 14h.9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            복사
+          </button>
+        </div>
+        <pre id="mCopyText" tabindex="0"></pre>
+      </div>
+
+      <div class="m-links" id="mLinks"></div>
+
+      <div class="m-buy" id="mBuy" hidden>
+        <div class="m-buy-head">
+          <div class="m-buy-sum">
+            <span class="m-buy-label">1회 결제 · 계속 쓰기</span>
+            <strong class="m-buy-price" id="mBuyPrice"></strong>
+          </div>
+          <span class="m-buy-tag">PRO</span>
+        </div>
+        <a class="btn pro lg" id="mBuyBtn" href="#" target="_blank" rel="noopener"></a>
+        <p class="m-buy-note" id="mBuyNote"></p>
+      </div>
+
+      <div class="m-related" id="mRelated"></div>
+
+      <div class="m-cta">
+        <p>릴스 보고 오셨나요? 놓친 편도 이어서 보세요.</p>
+        <a class="btn primary sm" href="https://www.instagram.com/aitrenddaily.kr/" target="_blank" rel="noopener">@aitrenddaily.kr 팔로우</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
