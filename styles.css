@@ -697,7 +697,7 @@ h1 .hl{
 .m-step-tool{font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:#F2F7FF}
 .m-step-act{font-size:11.5px;font-weight:600;color:#8FD8FF}
 .m-step-detail{flex:1 1 100%;font-size:11px;line-height:1.55;color:#93A3BC}
-.m-step-arrow{align-self:center;padding:3px 0 3px 18px;font-size:12px;line-height:1;color:#3B82F6}
+.m-step-arrow{align-self:center;margin:4px 0;padding-left:18px;font-size:14px;font-weight:700;line-height:1;color:#60A5FA}
 .sheet-head.no-thumb{padding-left:22px}
 
 /* --------------------------------------------------------------- mobile */
