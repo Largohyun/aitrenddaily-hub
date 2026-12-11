@@ -631,8 +631,6 @@
     if (!modal.hidden) {
       /* already open: just swap content */
       fill(item);
-      sheet.scrollTop = 0;
-      sheet.querySelector(".sheet-body").scrollTop = 0;
     } else {
       lastFocus = document.activeElement;
       fill(item);
@@ -640,6 +638,10 @@
       document.documentElement.classList.add("no-scroll");
       sheet.focus({ preventScroll: true });
     }
+
+    var body = sheet.querySelector(".sheet-body");
+    sheet.scrollTop = 0;
+    if (body) body.scrollTop = 0;
 
     if (push) {
       var h = "#/" + id;

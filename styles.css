@@ -143,7 +143,7 @@ h1 .hl{
 .s-clear[hidden]{display:none}
 
 .filterbar{
-  display:flex;align-items:center;gap:14px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
   margin-top:16px;
 }
 .chips{display:flex;gap:7px;flex-wrap:wrap}
@@ -165,8 +165,8 @@ h1 .hl{
   border-color:#7CF2DB;color:#04201C;font-weight:700;
 }
 .count{
-  margin:0 0 0 auto;white-space:nowrap;
-  font-size:12px;color:var(--muted-2);font-variant-numeric:tabular-nums;
+  margin:0;align-self:flex-end;white-space:nowrap;
+  font-size:11.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;
 }
 
 /* ------------------------------------------------------------------ grid */
@@ -370,6 +370,7 @@ h1 .hl{
   border:1px solid rgba(255,255,255,.12);
   background:#0A0E15;
 }
+.sheet-thumb[hidden]{display:none}
 .sheet-headtext{min-width:0;padding-top:1px}
 .sheet-close{
   position:absolute;top:14px;right:14px;z-index:3;
@@ -769,11 +770,6 @@ h1 .hl{
   .mb-input{font-size:12px}
   .m-step{padding:10px 11px}
   .m-step-tool{font-size:12.5px}
-}
-
-@media (min-width:600px){
-  .mb-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mb-field:last-child:nth-child(odd){grid-column:1/-1}
 }
 
 @media (prefers-reduced-motion:reduce){
