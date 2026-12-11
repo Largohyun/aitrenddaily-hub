@@ -11,7 +11,7 @@
 <meta property="og:description" content="릴스에서 본 그 AI 팁, 여기서 바로 복붙해요.">
 <meta property="og:image" content="assets/thumbs/reel-face.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236E8BFF'/%3E%3Cpath d='M9.4 23 16 9l6.6 14h-3.5l-1.2-2.7h-3.8L13 23H9.4z' fill='%230B0F17'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261211a">
+<link rel="stylesheet" href="styles.css?v=20261211b">
 </head>
 <body>
 
@@ -37,8 +37,14 @@
 <main class="wrap">
 
   <section class="hero">
-    <h1>릴스에서 본 그 AI 팁,<br>여기서 바로 복붙해요</h1>
-    <p class="hero-sub">매일 저녁 6시, AI 툴 하나. 릴스에 나온 프롬프트·링크·체크리스트를 카드로 모아 뒀어요. 카드를 누르면 바로 복사됩니다.</p>
+    <h1>릴스에서 본 그 AI 팁,<br><span class="hl">빈칸만 채워</span> 바로 써요</h1>
+    <p class="hero-sub">매일 저녁 6시, AI 툴 하나. 프롬프트는 <b>빈칸 3개</b>만 채우면 완성되고, 어떤 툴을 어떤 순서로 쓸지는 <b>툴 조합</b>에 순서대로 적어 뒀어요.</p>
+
+    <ul class="hero-tags">
+      <li><span class="dot fill"></span>빈칸 채우기 프롬프트</li>
+      <li><span class="dot recipe"></span>상황별 툴 조합 3단계</li>
+      <li><span class="dot pro"></span>복붙 가능한 PRO 자료</li>
+    </ul>
 
     <div class="searchwrap">
       <div class="search">
@@ -53,9 +59,11 @@
 
     <div class="filterbar">
       <div class="chips" id="chips" role="tablist" aria-label="카테고리"></div>
-      <p class="count" id="count">자료 18편 · 프리미엄 2</p>
+      <p class="count" id="count">자료 18편 · 툴 조합 3 · 프리미엄 2</p>
     </div>
   </section>
+
+  <button type="button" class="recipe-banner" id="banner" hidden aria-label="오늘의 추천 조합 열기"></button>
 
   <section class="grid" id="grid" aria-label="자료 목록"></section>
 
@@ -120,6 +128,17 @@
 
     <div class="sheet-body">
 
+      <div class="m-builder" id="mBuilder" hidden>
+        <div class="mb-head">
+          <span class="mb-badge">빈칸 채우기</span>
+          <p class="mb-title" id="mbTitle"></p>
+        </div>
+        <div class="mb-fields" id="mbFields"></div>
+        <p class="mb-hint">입력한 값이 아래 프롬프트에 <b>파란 하이라이트</b>로 바로 들어가요. 비워 두면 예시값으로 채워집니다.</p>
+      </div>
+
+      <div class="m-steps" id="mSteps" hidden></div>
+
       <ul class="m-summary" id="mSummary"></ul>
 
       <div class="m-contents" id="mContents" hidden>
@@ -135,7 +154,7 @@
             복사
           </button>
         </div>
-        <pre id="mCopyText" tabindex="0"></pre>
+        <div class="prompt-body" id="mCopyText" tabindex="0"></div>
       </div>
 
       <div class="m-links" id="mLinks"></div>
@@ -162,7 +181,7 @@
   </div>
 </div>
 
-<script src="data.js?v=20261211a"></script>
-<script src="app.js?v=20261211a"></script>
+<script src="data.js?v=20261211b"></script>
+<script src="app.js?v=20261211b"></script>
 </body>
 </html>

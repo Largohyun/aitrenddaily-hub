@@ -8,6 +8,7 @@ const BLOG = "https://blog.naver.com/aitrenddaily";
 window.ATD_DATA = {
   categories: [
     { id: "all", label: "전체" },
+    { id: "recipe", label: "툴 조합" },
     { id: "ai", label: "AI 툴" },
     { id: "prompt", label: "프롬프트" },
     { id: "career", label: "대학생·취업" },
@@ -15,7 +16,10 @@ window.ATD_DATA = {
     { id: "pro", label: "프리미엄 PRO" }
   ],
 
-  catLabel: { ai: "AI 툴", prompt: "프롬프트", career: "대학생·취업", productivity: "생산성", pro: "프리미엄 PRO" },
+  catLabel: { recipe: "툴 조합", ai: "AI 툴", prompt: "프롬프트", career: "대학생·취업", productivity: "생산성", pro: "프리미엄 PRO" },
+
+  /* 히어로 아래 '오늘의 추천 조합' 배너에 걸 카드 id */
+  todayRecipe: "recipe-present",
 
   tools: [
     { name: "Gemini Notebook", badge: "노트", desc: "강의자료 PDF 넣고 시험 범위만 뽑기", href: "https://notebooklm.google.com" },
@@ -27,6 +31,142 @@ window.ATD_DATA = {
   ],
 
   items: [
+    /* ------------------------------------------------ recipe (상황별 툴 조합) */
+    {
+      id: "recipe-present",
+      kind: "recipe",
+      cat: "recipe",
+      date: "2026-12-11",
+      isNew: false,
+      tag: "발표·PPT",
+      total: "약 30분",
+      title: "발표 1시간 전 컷",
+      sub: "자료는 이미 있어요. 요약 → 12장 구조 → PPT만 남았어요",
+      steps: [
+        {
+          tool: "노트북LM",
+          act: "자료 요약",
+          detail: "50쪽 PDF를 넣고 3줄 요약·예상 질문만 뽑기",
+          prompt: "내가 올린 발표 자료 전체에서 발표에 쓸 내용만 골라 줘.\n- 3줄 요약 (한 줄에 하나)\n- 청중이 물어볼 만한 질문 3개\n- 각 요약의 출처 페이지 번호\n자료에 없는 내용은 만들지 마."
+        },
+        {
+          tool: "챗GPT",
+          act: "12장 구조",
+          detail: "3줄 요약으로 문제 → 현황 → 해결 → 기대효과 4목차",
+          prompt: "아래 3줄 요약으로 발표 12장 구조를 짜 줘.\n- 목차 4개: 문제 → 현황 → 해결 → 기대효과\n- 각 장 제목 + 한 줄 메시지(20자 이내)\n- 숫자는 내가 채울 자리만 [ ]로 비워 둬\n[3줄 요약 붙여넣기]"
+        },
+        {
+          tool: "감마",
+          act: "PPT 생성",
+          detail: "구조를 그대로 넣고 12장 발표자료로",
+          prompt: "아래 12장 구조 그대로 발표자료를 만들어 줘.\n- 톤: 다크 네이비 배경 + 흰 제목 + 포인트 컬러 1색\n- 한 장에 글자 3줄 이내, 사진 자리는 [ ]로 비워 둬\n- 표지·마무리 장 포함\n[12장 구조 붙여넣기]"
+        }
+      ],
+      summary: [
+        "자료를 다시 읽지 마세요. 노트북LM에 넣고 '발표에 쓸 것만' 뽑는 게 1단계입니다.",
+        "2단계는 대화가 아니라 구조 짜기 — 장수와 목차를 먼저 못 박으면 다시 만드는 일이 줄어요.",
+        "마지막은 감마에 구조를 그대로 붙여넣기. 디자인은 툴에 맡기고 숫자만 직접 채우세요."
+      ],
+      copy: {
+        label: "레시피 전체 복붙 — 툴별 프롬프트 3개",
+        text: "[발표 1시간 전 컷 — 툴 3개 순서대로]\n\nSTEP 1. 노트북LM — 자료 요약\n내가 올린 발표 자료 전체에서 발표에 쓸 내용만 골라 줘.\n- 3줄 요약 (한 줄에 하나)\n- 청중이 물어볼 만한 질문 3개\n- 각 요약의 출처 페이지 번호\n자료에 없는 내용은 만들지 마.\n\nSTEP 2. 챗GPT — 12장 구조\n아래 3줄 요약으로 발표 12장 구조를 짜 줘.\n- 목차 4개: 문제 → 현황 → 해결 → 기대효과\n- 각 장 제목 + 한 줄 메시지(20자 이내)\n- 숫자는 내가 채울 자리만 [ ]로 비워 둬\n[3줄 요약 붙여넣기]\n\nSTEP 3. 감마 — PPT 생성\n아래 12장 구조 그대로 발표자료를 만들어 줘.\n- 톤: 다크 네이비 배경 + 흰 제목 + 포인트 컬러 1색\n- 한 장에 글자 3줄 이내, 사진 자리는 [ ]로 비워 둬\n- 표지·마무리 장 포함\n[12장 구조 붙여넣기]"
+      },
+      links: [
+        { label: "Gemini Notebook", href: "https://notebooklm.google.com", primary: true },
+        { label: "ChatGPT", href: "https://chatgpt.com" },
+        { label: "Gamma", href: "https://gamma.app" }
+      ]
+    },
+    {
+      id: "recipe-apply",
+      kind: "recipe",
+      cat: "recipe",
+      date: "2026-12-11",
+      isNew: false,
+      tag: "자소서·면접",
+      total: "약 40분",
+      title: "자소서·면접 원샷",
+      sub: "경험 3줄 → 90초 모의면접 → 표절률까지 한 번에",
+      steps: [
+        {
+          tool: "챗GPT",
+          act: "경험 3줄",
+          detail: "상황 → 내가 한 일 → 숫자로 바뀐 결과로만",
+          prompt: "내 자소서에 쓸 경험 하나를 정리할 거야.\n아래 경험을 '상황 → 내가 한 일 → 숫자로 바뀐 결과' 3줄로만 써 줘.\n- 문장마다 25자 이내, 형용사·감정 표현은 빼 줘\n- 숫자가 없으면 [확인 필요]로 표시\n- 내가 쓰지 않은 내용은 만들지 마\n\n[경험 메모]\n..."
+        },
+        {
+          tool: "몬스터 AI",
+          act: "90초 모의면접",
+          detail: "AI가 질문하고 답변을 분석 — 90초 시간 관리부터",
+          prompt: "위 3줄을 그대로 넣고 지원 직무 [ ]로 90초 답변을 연습한다.\n- 첫 10초에 결론, 가운데 50초에 근거 3개, 마지막 30초에 결과\n- 꼬리질문 3개를 받아 보고 답이 흔들린 지점만 메모\n- 녹화된 답변에서는 시선·말 속도만 체크 (내용 평가는 내가)"
+        },
+        {
+          tool: "카피킬러",
+          act: "표절률 체크",
+          detail: "유사도 검사 — 목차·참고문헌 제외 옵션 켜고 한 번 더",
+          prompt: "자소서·레포트를 붙여넣고 유사도 검사를 돌린다.\n- 목차·참고문헌·인용 제외 옵션을 켜고 한 번 더\n- 10% 이상 나온 문장만 원문과 대조해 직접 다시 쓰기\n- AI 판별 점수는 참고만, 초안 날짜·수정 이력은 소명용으로 보관"
+        }
+      ],
+      summary: [
+        "면접은 자소서 문장에서 출발합니다. 경험을 3줄로 잘라 두면 예상 질문이 그대로 따라와요.",
+        "AI 면접은 내용을 봐 주는 도구가 아니라 시간 관리용이에요. 90초 안에 결론부터 말하는 연습.",
+        "마지막은 표절률. 유사도와 AI 판별은 다른 시험이라 둘 다 확인해야 합니다."
+      ],
+      copy: {
+        label: "레시피 전체 복붙 — 3단계 체크 문장",
+        text: "[자소서·면접 원샷 — 툴 3개 순서대로]\n\nSTEP 1. 챗GPT — 경험 3줄\n내 자소서에 쓸 경험 하나를 정리할 거야.\n아래 경험을 '상황 → 내가 한 일 → 숫자로 바뀐 결과' 3줄로만 써 줘.\n- 문장마다 25자 이내, 형용사·감정 표현은 빼 줘\n- 숫자가 없으면 [확인 필요]로 표시\n- 내가 쓰지 않은 내용은 만들지 마\n\n[경험 메모]\n...\n\nSTEP 2. 몬스터 AI — 90초 모의면접\n위 3줄을 그대로 넣고 지원 직무 [ ]로 90초 답변을 연습한다.\n- 첫 10초에 결론, 가운데 50초에 근거 3개, 마지막 30초에 결과\n- 꼬리질문 3개를 받아 보고 답이 흔들린 지점만 메모\n- 녹화된 답변에서는 시선·말 속도만 체크 (내용 평가는 내가)\n\nSTEP 3. 카피킬러 — 표절률 체크\n자소서·레포트를 붙여넣고 유사도 검사를 돌린다.\n- 목차·참고문헌·인용 제외 옵션을 켜고 한 번 더\n- 10% 이상 나온 문장만 원문과 대조해 직접 다시 쓰기\n- AI 판별 점수는 참고만, 초안 날짜·수정 이력은 소명용으로 보관"
+      },
+      links: [
+        { label: "ChatGPT", href: "https://chatgpt.com", primary: true },
+        { label: "카피킬러", href: "https://www.copykiller.com" }
+      ]
+    },
+    {
+      id: "recipe-report",
+      kind: "recipe",
+      cat: "recipe",
+      date: "2026-12-11",
+      isNew: false,
+      tag: "과제·레포트",
+      total: "약 30분",
+      title: "과제·레포트 30분 컷",
+      sub: "녹음 → 핵심 → 개요. 빈 노트북 앞에서 시작하지 않기",
+      steps: [
+        {
+          tool: "클로바노트",
+          act: "강의 녹음",
+          detail: "전사문만 뽑고, 요약은 단원 3개로 묶어 3번만",
+          prompt: "강의 녹음을 올리고 전사문을 뽑는다.\n- AI 요약은 회차마다 쓰지 말고 단원 3개로 묶어 3번만 (무료 요약 15회 아끼기)\n- 지우기 전에 핵심 3줄은 따로 백업\n- 타임스탬프는 그대로 두기"
+        },
+        {
+          tool: "노트북LM",
+          act: "핵심만 뽑기",
+          detail: "전사문에서 시험에 나올 것만 표로",
+          prompt: "이 전사문에서 시험에 나올 것만 뽑아 줘.\n- 핵심 주장 3개 / 시험 포인트 5개(교수님 표현 그대로) / 헷갈리는 용어 3쌍\n- 전사문에 없는 내용은 추가하지 말 것\n[전사문 붙여넣기]"
+        },
+        {
+          tool: "챗GPT",
+          act: "개요·초안",
+          detail: "서론 3문장 → 본론 3개 → 결론 2문장",
+          prompt: "위 핵심으로 레포트 개요를 짜 줘.\n- 서론(문제 제기 3문장) → 본론 3개(각 근거 2개) → 결론(내 의견 2문장)\n- 각 항목에 쓸 자료 유형만 적고, 문장은 내가 쓸 자리로 비워 둬\n- 인용은 [출처] 표시만 남기기"
+        }
+      ],
+      summary: [
+        "레포트가 막히는 건 쓰기 시작해서예요. 녹음에서 재료를 먼저 꺼내 두면 개요는 30분이면 됩니다.",
+        "클로바노트 무료 요약은 15회뿐 — 회차마다 쓰지 말고 단원 단위로 묶어 쓰세요.",
+        "개요까지 AI, 문장은 내가. 마지막에 AI 활용 표기를 한 줄 붙이면 끝."
+      ],
+      copy: {
+        label: "레시피 전체 복붙 — 3단계 프롬프트",
+        text: "[과제·레포트 30분 컷 — 툴 3개 순서대로]\n\nSTEP 1. 클로바노트 — 강의 녹음\n강의 녹음을 올리고 전사문을 뽑는다.\n- AI 요약은 회차마다 쓰지 말고 단원 3개로 묶어 3번만 (무료 요약 15회 아끼기)\n- 지우기 전에 핵심 3줄은 따로 백업\n- 타임스탬프는 그대로 두기\n\nSTEP 2. 노트북LM — 핵심만 뽑기\n이 전사문에서 시험에 나올 것만 뽑아 줘.\n- 핵심 주장 3개 / 시험 포인트 5개(교수님 표현 그대로) / 헷갈리는 용어 3쌍\n- 전사문에 없는 내용은 추가하지 말 것\n[전사문 붙여넣기]\n\nSTEP 3. 챗GPT — 개요·초안\n위 핵심으로 레포트 개요를 짜 줘.\n- 서론(문제 제기 3문장) → 본론 3개(각 근거 2개) → 결론(내 의견 2문장)\n- 각 항목에 쓸 자료 유형만 적고, 문장은 내가 쓸 자리로 비워 둬\n- 인용은 [출처] 표시만 남기기"
+      },
+      links: [
+        { label: "클로바노트", href: "https://clovanote.naver.com", primary: true },
+        { label: "Gemini Notebook", href: "https://notebooklm.google.com" },
+        { label: "ChatGPT", href: "https://chatgpt.com" }
+      ]
+    },
+
     {
       id: "face",
       kind: "reel",
@@ -44,7 +184,15 @@ window.ATD_DATA = {
       ],
       copy: {
         label: "이미지 프롬프트 (ChatGPT · Gemini)",
-        text: "Use the attached photo as the identity reference.\nKeep the exact same face, facial structure, hairstyle, skin tone and expression.\nDo not beautify, slim, age or redraw the face.\n\nChange only two things:\n- outfit: black turtleneck\n- background: plain dark studio, no props\n\nLighting: soft key light from the left, subtle rim light on the shoulders.\nPhotorealistic, 85mm lens, natural skin texture, no text, no watermark.\nIf the face differs from the reference at all, redraw until it matches exactly."
+        text: "Use the attached photo as the identity reference.\nKeep the exact same face, facial structure, hairstyle, skin tone and expression.\nDo not beautify, slim, age or redraw the face.\n\nChange only two things:\n- outfit: {{outfit}}\n- background: {{background}}\n\nLighting: {{light}}.\nPhotorealistic, 85mm lens, natural skin texture, no text, no watermark.\nIf the face differs from the reference at all, redraw until it matches exactly."
+      },
+      builder: {
+        title: "바꿀 것만 3칸 채우세요 — 얼굴은 그대로 두고",
+        fields: [
+          { key: "outfit", label: "의상", placeholder: "black turtleneck", fallback: "black turtleneck", examples: ["black turtleneck", "white shirt + beige coat", "navy hoodie"] },
+          { key: "background", label: "배경", placeholder: "plain dark studio, no props", fallback: "plain dark studio, no props", examples: ["plain dark studio, no props", "blurred cafe window, morning", "plain white wall"] },
+          { key: "light", label: "조명 분위기", placeholder: "soft key light from the left", fallback: "soft key light from the left, subtle rim light on the shoulders", examples: ["soft key light from the left", "warm window light, late afternoon", "cool office ceiling light"] }
+        ]
       },
       links: [
         { label: "릴스 보기", href: IG, primary: true },
@@ -90,7 +238,15 @@ window.ATD_DATA = {
       ],
       copy: {
         label: "학습 가이드 프롬프트",
-        text: "이 노트북의 자료는 [과목명] 기말고사 범위야.\n시험에 나올 개념만 골라서 \"정의 → 왜 중요한지 → 예시\" 순서로 정리해 줘.\n교수님이 강조했거나 반복해서 나온 부분은 문장 앞에 [중요] 표시를 붙여 줘.\n한 개념당 3문장을 넘기지 말고, 표로 묶을 수 있는 건 표로 보여 줘."
+        text: "이 노트북의 자료는 {{subject}} 기말고사 범위야.\n범위는 {{scope}}까지고, 내 목표는 {{goal}}이야.\n시험에 나올 개념만 골라서 \"정의 → 왜 중요한지 → 예시\" 순서로 정리해 줘.\n교수님이 강조했거나 반복해서 나온 부분은 문장 앞에 [중요] 표시를 붙여 줘.\n한 개념당 3문장을 넘기지 말고, 표로 묶을 수 있는 건 표로 보여 줘."
+      },
+      builder: {
+        title: "과목과 범위만 넣으면 학습 가이드가 바로 나와요",
+        fields: [
+          { key: "subject", label: "과목", placeholder: "예: 일반화학", fallback: "일반화학", examples: ["일반화학", "경영정보시스템", "공학수학2"] },
+          { key: "scope", label: "시험 범위", placeholder: "예: 7~12주차", fallback: "7~12주차", examples: ["7~12주차", "1~6장", "기말 전체"] },
+          { key: "goal", label: "목표", placeholder: "예: 3일 벼락치기", fallback: "3일 벼락치기", examples: ["3일 벼락치기", "개념 이해 먼저", "A+ 목표"] }
+        ]
       },
       links: [
         { label: "릴스 보기", href: IG, primary: true },
@@ -112,8 +268,16 @@ window.ATD_DATA = {
         "결과가 별로면 새로 쓰지 말고 '어디가 별로인지'를 말해 다시 시키는 게 빠릅니다."
       ],
       copy: {
-        label: "역할 · 조건 · 형식 3칸 템플릿",
-        text: "[역할] 너는 [전공/직무] 3년차 실무자야. 나는 같은 분야 1학년이라고 생각하고 설명해 줘.\n[조건] 답은 3줄 이내, 전문용어는 한 번 풀어서, 돈·시간이 드는 방법은 빼 줘.\n[형식] 표(항목 / 방법 / 걸리는 시간)로만. 서론·인사말 없이 표부터.\n[내 상황] [지금 하려는 일 한 줄]"
+        label: "역할 · 조건 · 형식 3칸 템플릿 + 빈칸",
+        text: "[역할] 너는 {{major}} 3년차 실무자야. 나는 같은 분야 1학년이라고 생각하고 설명해 줘.\n[조건] 답은 3줄 이내, 전문용어는 한 번 풀어서, 돈·시간이 드는 방법은 빼 줘.\n[형식] 표(항목 / 방법 / 걸리는 시간)로만. 서론·인사말 없이 표부터.\n[말투] {{tone}}\n[내 상황] {{task}}"
+      },
+      builder: {
+        title: "역할·상황·말투 3칸이면 같은 챗봇도 다르게 답해요",
+        fields: [
+          { key: "major", label: "전공·직무", placeholder: "예: 데이터 분석", fallback: "데이터 분석", examples: ["데이터 분석", "마케팅", "화학공학"] },
+          { key: "task", label: "지금 하려는 일", placeholder: "예: 노션으로 과제 관리", fallback: "노션으로 과제 관리", examples: ["노션으로 과제 관리", "공모전 아이디어 정리", "논문 읽는 순서 잡기"] },
+          { key: "tone", label: "말투", placeholder: "예: 담백하게", fallback: "담백하게", examples: ["담백하게", "친근하게 반말로", "보고서체로"] }
+        ]
       },
       links: [
         { label: "릴스 보기", href: IG, primary: true },
@@ -228,7 +392,15 @@ window.ATD_DATA = {
       ],
       copy: {
         label: "90초 답변 템플릿",
-        text: "[결론 10초]\n저는 (상황)에서 (내가 한 일)을 했고, 그 결과 (숫자로 바뀐 것)입니다.\n\n[근거 50초]\n당시 문제는 (구체적 장면 · 수치)였습니다.\n그래서 (순서 1) → (순서 2) → (순서 3) 순서로 진행했습니다.\n가장 어려웠던 건 (걸림돌)이었고, (판단 기준)으로 넘겼습니다.\n\n[결과·배움 30초]\n결과적으로 (전 · 후 숫자)가 됐습니다.\n이 경험에서 얻은 건 (재사용 가능한 원칙)입니다.\n그래서 (지원 직무)에서도 같은 방식으로 (적용할 일)을 하겠습니다."
+        text: "[결론 10초]\n저는 {{job}}에 지원합니다. {{story}}에서 (내가 한 일)을 했고, 그 결과 {{result}}입니다.\n\n[근거 50초]\n당시 문제는 (구체적 장면 · 수치)였습니다.\n그래서 (순서 1) → (순서 2) → (순서 3) 순서로 진행했습니다.\n가장 어려웠던 건 (걸림돌)이었고, (판단 기준)으로 넘겼습니다.\n\n[결과·배움 30초]\n결과적으로 (전 · 후 숫자)가 됐습니다.\n이 경험에서 얻은 건 (재사용 가능한 원칙)입니다.\n그래서 {{job}}에서도 같은 방식으로 (적용할 일)을 하겠습니다."
+      },
+      builder: {
+        title: "지원 직무·경험·숫자 3칸이면 90초 답변이 완성돼요",
+        fields: [
+          { key: "job", label: "지원 직무", placeholder: "예: 데이터 분석 인턴", fallback: "데이터 분석 인턴", examples: ["데이터 분석 인턴", "앱 기획자", "마케팅 서포터즈"] },
+          { key: "story", label: "핵심 경험 한 줄", placeholder: "예: 동아리 앱 출시", fallback: "동아리 앱 출시", examples: ["동아리 앱 출시", "공모전 3인 팀 리딩", "과외 6개월"] },
+          { key: "result", label: "숫자로 바뀐 결과", placeholder: "예: 가입자 300 → 1,100명", fallback: "가입자 300명에서 1,100명", examples: ["가입자 300 → 1,100명", "리뷰 0 → 42건", "시간 6시간 → 2시간"] }
+        ]
       },
       links: [
         { label: "릴스 보기", href: IG, primary: true }
@@ -295,7 +467,15 @@ window.ATD_DATA = {
       ],
       copy: {
         label: "음성 모드 역할극 프롬프트",
-        text: "You are a barista at a busy cafe in Seattle. I will order. Ask me one question at a time, like size, milk, here or to go. Reply in English only, one or two sentences. Do not correct me during the conversation.\n\n(끝난 뒤)\nList only the expressions I got wrong, with the natural version next to each one."
+        text: "You are {{role}}. The scene is {{place}}.\nI am a Korean university student at {{level}} English level. I will order.\nAsk me one question at a time, like size, milk, here or to go. Reply in English only, one or two sentences. Do not correct me during the conversation.\n\n(끝난 뒤)\nList only the expressions I got wrong, with the natural version next to each one."
+      },
+      builder: {
+        title: "상황·장소·내 수준만 바꾸면 같은 프롬프트로 무한 연습",
+        fields: [
+          { key: "role", label: "상대 역할", placeholder: "a barista at a busy cafe", fallback: "a barista at a busy cafe", examples: ["a barista at a busy cafe", "a professor holding office hours", "a hiring manager at a startup"] },
+          { key: "place", label: "장소·상황", placeholder: "Seattle", fallback: "Seattle", examples: ["Seattle", "a campus library", "a video interview"] },
+          { key: "level", label: "내 수준", placeholder: "intermediate", fallback: "intermediate", examples: ["beginner", "intermediate", "upper-intermediate"] }
+        ]
       },
       links: [
         { label: "릴스 보기", href: IG, primary: true }
@@ -318,7 +498,15 @@ window.ATD_DATA = {
       ],
       copy: {
         label: "레이아웃 6종 + 복붙 프롬프트",
-        text: "[레이아웃 이름 6가지 — 프롬프트에 그대로 넣기]\n1. 벤토 그리드 (bento grid) — 칸 크기를 다르게, 모자이크처럼\n2. 스플릿 스크린 (split screen) — 화면을 좌우로 갈라 대비\n3. 빅 넘버 (big number) — 숫자 하나만 화면만 하게\n4. 타임라인 (timeline) — 가로로 순서대로 줄 세우기\n5. 지그재그 (zig-zag) — 사진과 글을 번갈아 엇갈리게\n6. 풀블리드 (full bleed) — 사진을 꽉 채우고 글자를 얹기\n\n[복붙용 프롬프트 — 발표자료 12장]\n주제: [발표 주제]\n12장짜리 발표자료를 만들어 줘. 레이아웃은 아래 6개를 섞어서 써.\n- 표지: 풀블리드\n- 문제 제기: 빅 넘버 (핵심 숫자 하나만 크게)\n- 현황: 벤토 그리드 (칸 4개, 크기 다르게)\n- 과정: 타임라인 (3단계)\n- 사례: 지그재그 (사진과 설명 교대)\n- 비교: 스플릿 스크린 (좌: 기존 / 우: 개선)\n한 장에 글자는 3줄 이내, 숫자는 내가 채울 자리만 [ ]로 비워 둬.\n각 장 아래에 어떤 레이아웃을 썼는지 한 줄로 적어 줘.\n\n[결과가 아쉬울 때]\n\"지금 3번(빅 넘버) 레이아웃으로 다시 짜줘. 다른 장은 그대로 둬.\"\n\"5번 장을 지그재그로 바꿔 줘. 사진 자리는 [ ]로 비워 둬.\""
+        text: "[레이아웃 이름 6가지 — 프롬프트에 그대로 넣기]\n1. 벤토 그리드 (bento grid) — 칸 크기를 다르게, 모자이크처럼\n2. 스플릿 스크린 (split screen) — 화면을 좌우로 갈라 대비\n3. 빅 넘버 (big number) — 숫자 하나만 화면만 하게\n4. 타임라인 (timeline) — 가로로 순서대로 줄 세우기\n5. 지그재그 (zig-zag) — 사진과 글을 번갈아 엇갈리게\n6. 풀블리드 (full bleed) — 사진을 꽉 채우고 글자를 얹기\n\n[복붙용 프롬프트 — 발표자료 {{slides}}장]\n주제: {{topic}}\n톤: {{tone}}\n{{slides}}장짜리 발표자료를 만들어 줘. 레이아웃은 아래 6개를 섞어서 써.\n- 표지: 풀블리드\n- 문제 제기: 빅 넘버 (핵심 숫자 하나만 크게)\n- 현황: 벤토 그리드 (칸 4개, 크기 다르게)\n- 과정: 타임라인 (3단계)\n- 사례: 지그재그 (사진과 설명 교대)\n- 비교: 스플릿 스크린 (좌: 기존 / 우: 개선)\n한 장에 글자는 3줄 이내, 숫자는 내가 채울 자리만 [ ]로 비워 둬.\n각 장 아래에 어떤 레이아웃을 썼는지 한 줄로 적어 줘.\n\n[결과가 아쉬울 때]\n\"지금 3번(빅 넘버) 레이아웃으로 다시 짜줘. 다른 장은 그대로 둬.\"\n\"5번 장을 지그재그로 바꿔 줘. 사진 자리는 [ ]로 비워 둬.\""
+      },
+      builder: {
+        title: "주제·장수·톤 3칸만 채우면 12장 구성이 바로 나와요",
+        fields: [
+          { key: "topic", label: "발표 주제", placeholder: "예: 기후테크 창업 아이템", fallback: "기후테크 창업 아이템", examples: ["기후테크 창업 아이템", "교내 셔틀 개선안", "생성형 AI 윤리"] },
+          { key: "slides", label: "장수", placeholder: "예: 12", fallback: "12", examples: ["8", "12", "16"] },
+          { key: "tone", label: "톤·청중", placeholder: "예: 교수님 앞 5분, 담백하게", fallback: "교수님 앞 5분 발표, 담백하게", examples: ["교수님 앞 5분 발표, 담백하게", "투자자 앞 3분 피칭, 단호하게", "동아리 신입 대상, 친근하게"] }
+        ]
       },
       links: [
         { label: "릴스 보기", href: "https://www.instagram.com/p/DgzTmtcy_Lj/", primary: true }
@@ -340,7 +528,15 @@ window.ATD_DATA = {
       ],
       copy: {
         label: "지침 3줄 템플릿 + 이전 체크리스트",
-        text: "[프로젝트 지침 3줄 — 그대로 붙여넣기]\n답은 한국어로, 결론을 첫 줄에 써.\n근거는 내가 올린 파일에서만 찾고, 파일 이름과 페이지를 함께 적어.\n파일에 없는 내용이면 추측하지 말고 \"자료에 없음\"이라고 답해.\n\n[파일 5개 배분 — 과목 하나 기준]\n1. 강의자료 (시험 범위만 잘라서)\n2. 과제·평가 안내\n3. 기출·퀴즈\n4. 내 오답 메모\n5. 내가 쓴 초안 또는 교수 피드백\n\n[이전 체크리스트 6단계]\n[ ] 내 GPT 목록에서 옮길 것·버릴 것 나누기\n[ ] 이전 전에 원본 수정 (이전하면 읽기 전용이 되고 삭제도 안 됨)\n[ ] 게시 상태 확인 — 최신 '게시' 버전만 넘어감\n[ ] 마이그레이션 실행 (지침 → 스킬, 지식 파일 → 참조 파일)\n[ ] 안 넘어간 것 다시 만들기 — 맞춤 작업·선택 모델·공유 설정·시작 문구\n[ ] 아래 질문 4개로 이전 전후 비교\n\n[확인용 질문 4개]\n1) \"내가 올린 파일에서 시험 범위만 표로 뽑아 줘. 페이지 번호도 같이.\"\n2) \"이번 과제 채점 기준을 3줄로 요약하고, 내 초안에서 빠진 항목만 짚어 줘.\"\n3) \"지난번처럼, 같은 질문에 같은 형식으로 다시 답해 줘.\"\n4) (핵심) \"자료에 없는 내용은 '자료에 없음'이라고만 답하고, 확인 질문은 하지 마.\""
+        text: "[프로젝트 지침 3줄 — 그대로 붙여넣기]\n이 프로젝트는 {{subject}}이고, 범위는 {{scope}}야.\n답은 한국어로, 결론을 첫 줄에 써. 근거는 내가 올린 파일에서만 찾고, 파일 이름과 페이지를 함께 적어.\n파일에 없는 내용이면 추측하지 말고 \"자료에 없음\"이라고 답해. 설명은 {{tone}}.\n\n[파일 5개 배분 — 과목 하나 기준]\n1. 강의자료 (시험 범위만 잘라서)\n2. 과제·평가 안내\n3. 기출·퀴즈\n4. 내 오답 메모\n5. 내가 쓴 초안 또는 교수 피드백\n\n[이전 체크리스트 6단계]\n[ ] 내 GPT 목록에서 옮길 것·버릴 것 나누기\n[ ] 이전 전에 원본 수정 (이전하면 읽기 전용이 되고 삭제도 안 됨)\n[ ] 게시 상태 확인 — 최신 '게시' 버전만 넘어감\n[ ] 마이그레이션 실행 (지침 → 스킬, 지식 파일 → 참조 파일)\n[ ] 안 넘어간 것 다시 만들기 — 맞춤 작업·선택 모델·공유 설정·시작 문구\n[ ] 아래 질문 4개로 이전 전후 비교\n\n[확인용 질문 4개]\n1) \"내가 올린 파일에서 시험 범위만 표로 뽑아 줘. 페이지 번호도 같이.\"\n2) \"이번 과제 채점 기준을 3줄로 요약하고, 내 초안에서 빠진 항목만 짚어 줘.\"\n3) \"지난번처럼, 같은 질문에 같은 형식으로 다시 답해 줘.\"\n4) (핵심) \"자료에 없는 내용은 '자료에 없음'이라고만 답하고, 확인 질문은 하지 마.\""
+      },
+      builder: {
+        title: "프로젝트 지침 앞 두 줄을 내 과목으로 바꿔 쓰세요",
+        fields: [
+          { key: "subject", label: "과목 / 프로젝트", placeholder: "예: 유기화학 프로젝트", fallback: "유기화학 프로젝트", examples: ["유기화학 프로젝트", "공모전 제출용 앱 기획", "취업 준비"] },
+          { key: "scope", label: "범위", placeholder: "예: 기말 7~12주차", fallback: "기말 7~12주차", examples: ["기말 7~12주차", "과제 1~3", "최종 발표까지"] },
+          { key: "tone", label: "답변 톤", placeholder: "예: 3줄 이내, 담백하게", fallback: "3줄 이내로 담백하게", examples: ["3줄 이내로 담백하게", "말하듯 친근하게", "보고서체로 단호하게"] }
+        ]
       },
       links: [
         { label: "릴스 보기", href: "https://www.instagram.com/p/DgzZhcOsUbM/", primary: true },
@@ -365,7 +561,15 @@ window.ATD_DATA = {
       ],
       copy: {
         label: "발표자료 구성 프롬프트",
-        text: "[주제]로 발표 12장을 만들 거야.\n1) 먼저 목차 4개(문제 → 현황 → 해결 → 기대효과)로 잡아 줘.\n2) 각 목차마다 슬라이드 제목 3개씩, 제목 아래 한 줄 메시지(20자 이내)를 붙여 줘.\n3) 표지 1장 + 목차 1장 + 마무리 1장 포함해서 총 12장으로 맞춰 줘.\n4) 슬라이드에 넣을 숫자는 내가 채울 자리만 [ ]로 비워 둬."
+        text: "{{topic}} 주제로 {{audience}}에게 발표할 자료를 만들 거야. 발표 시간은 {{minutes}}이야.\n1) 먼저 목차 4개(문제 → 현황 → 해결 → 기대효과)로 잡아 줘.\n2) 각 목차마다 슬라이드 제목 3개씩, 제목 아래 한 줄 메시지(20자 이내)를 붙여 줘.\n3) 표지 1장 + 목차 1장 + 마무리 1장 포함해서 총 12장으로 맞춰 줘.\n4) 슬라이드에 넣을 숫자는 내가 채울 자리만 [ ]로 비워 둬."
+      },
+      builder: {
+        title: "주제·청중·발표 시간만 넣으면 12장 구성이 나와요",
+        fields: [
+          { key: "topic", label: "발표 주제", placeholder: "예: 교내 창업지원 제도", fallback: "교내 창업지원 제도", examples: ["교내 창업지원 제도", "우리 동네 상권 분석", "팀 프로젝트 회고"] },
+          { key: "audience", label: "청중", placeholder: "예: 1학년 후배 30명", fallback: "1학년 후배 30명", examples: ["1학년 후배 30명", "교수님·심사위원", "투자자"] },
+          { key: "minutes", label: "발표 시간", placeholder: "예: 5분", fallback: "5분", examples: ["3분", "5분", "10분"] }
+        ]
       },
       links: [
         { label: "블로그에서 보기", href: BLOG + "/224499744649", primary: true },
