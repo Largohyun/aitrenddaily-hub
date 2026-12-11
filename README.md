@@ -147,7 +147,7 @@ git push origin main
 git push origin main:gh-pages
 ```
 
-`index.html`의 `?v=20261211c`는 방문자 캐시를 피하려는 값입니다. CSS·JS를 고치면 숫자를 올려 주세요.
+`index.html`의 `?v=20261211d`는 방문자 캐시를 피하려는 값입니다. CSS·JS를 고치면 숫자를 올려 주세요.
 (HTML 자체는 GitHub Pages가 몇 분간 캐시하므로, 배포 직후 확인할 때는 `?v=...` 같은 쿼리를 붙여 열면 확실합니다.)
 
 ## 검수 기록
