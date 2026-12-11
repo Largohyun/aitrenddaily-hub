@@ -90,9 +90,18 @@ python3 -m http.server 8777
 
 ## 배포
 
-`main` 브랜치 루트를 GitHub Pages로 배포합니다. 수정 후 `main`에 push하면 1~2분 안에 반영됩니다.
+GitHub Pages는 **`gh-pages` 브랜치**를 배포 소스로 쓰고 있습니다(저장소 Settings → Pages).
+그래서 수정 후에는 `main`과 `gh-pages`를 **같은 커밋으로** 올려야 사이트에 반영됩니다.
+
+```bash
+git push origin main
+git branch -f gh-pages main && git push origin gh-pages
+```
+
+`index.html`의 `?v=20261211a`는 방문자 캐시를 피하려는 값입니다. CSS·JS를 고치면 숫자를 올려 주세요.
 
 ## 검수 기록
 
-- 2026-12-11 배포 후 라이브 URL에서 카드 20장 · 프리미엄 탭 · PRO 모달 · 썸네일 로드 확인
+- 2026-12-11 배포 후 라이브 URL에서 카드 20장 · 프리미엄 탭 · PRO 모달 · 썸네일 20장 로드 확인(HTTP 200)
+- 모바일 390px: 카드 2열, 카테고리 칩 2줄 줄바꿈으로 `프리미엄 PRO`까지 보임, PRO 모달 구성품·구매 버튼 확인
 - 개인정보(실명·연락처·주소·학교·계정) 텍스트 0건 — 브랜드 표기는 `ATD` / `aitrenddaily`만 사용
