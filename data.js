@@ -543,6 +543,38 @@ window.ATD_DATA = {
         { label: "ChatGPT", href: "https://chatgpt.com" }
       ]
     },
+    {
+      id: "notionai",
+      kind: "reel",
+      cat: "ai",
+      date: "2026-12-12",
+      isNew: true,
+      title: "노션 AI, 무료로는 안 열립니다",
+      sub: "무료 · 플러스 · 학생 인증 모두 체험판",
+      thumb: "assets/thumbs/reel-notionai.jpg",
+      summary: [
+        "노션 AI는 비즈니스(좌석당 월 US$20) 이상에 들어 있습니다. 무료·플러스는 체험판이고, 학생·교사에게 무료로 주는 교육 플랜도 플러스 등급이라 AI는 똑같이 체험판이에요.",
+        "무료·플러스에는 남은 AI 횟수를 보여 주는 카운터가 없습니다. 방학 계획표를 만들다 갑자기 멈추는 이유입니다.",
+        "결제 없이 쓰는 순서는 역할 나누기예요. 노션은 구조(목표·주차·체크박스), AI는 노션 밖에서. 문장 다듬기만 노션 AI로 남깁니다."
+      ],
+      copy: {
+        label: "방학 계획 프롬프트 + 요금제 확인 3단계",
+        text: "[먼저 확인 — 10초]\n설정 → 요금제에서 내 등급(무료·플러스·교육) 확인\n→ AI가 꼭 필요한 작업 3개만 적어 두기\n→ 그 3개를 무료 챗GPT·제미나이로 먼저 해 보기\n\n[4주 방학 계획 뼈대 — 노션 밖 AI에 붙여넣기]\n나는 대학생이고 겨울방학 {{weeks}}주 계획을 짜려고 해.\n조건:\n- 하루 공부 가능 시간은 평일 {{weekday}}시간, 주말 {{weekend}}시간\n- 목표는 {{goal}}\n- 결과는 '주차 / 요일 / 할 일 / 예상 소요' 4열 표로만 출력\n- 표 아래에 이 계획이 무너질 위험 3가지를 한 줄씩\n\n[노션에 붙일 목차 뽑기]\n아래 목표를 노션 페이지 목차로 바꿔 줘.\n- 최상위: 방학 목표 3개\n- 2단계: 주차별 페이지 4개\n- 3단계: 주차 페이지 안에 '체크리스트 / 자료 / 회고' 3개 소제목\n토글 목록 형식으로, 설명 문장 없이 목차만.\n\n[붙일 때]\nAI가 만든 표를 복사 → 노션에서 /표 블록을 만든 뒤 붙여넣기 (빈 문단에 바로 붙이면 한 줄로 뭉개질 수 있어요)\n체크박스는 [ ] 형태로 받아 붙이면 노션 체크박스 목록으로 인식됩니다."
+      },
+      builder: {
+        title: "목표·기간·공부 시간만 넣으면 4주 표가 바로 나와요",
+        fields: [
+          { key: "goal", label: "방학 목표", placeholder: "예: 전공 복습 + 자격증 1개 + 운동", fallback: "전공 복습 + 자격증 1개 + 운동", examples: ["전공 복습 + 자격증 1개 + 운동", "포트폴리오 1개 완성", "토익 800 + 인턴 지원"] },
+          { key: "weeks", label: "기간(주)", placeholder: "예: 4", fallback: "4", examples: ["2", "4", "6"] },
+          { key: "weekday", label: "평일 공부 시간", placeholder: "예: 3", fallback: "3", examples: ["2", "3", "5"] },
+          { key: "weekend", label: "주말 공부 시간", placeholder: "예: 5", fallback: "5", examples: ["4", "5", "8"] }
+        ]
+      },
+      links: [
+        { label: "릴스 보기", href: "https://www.instagram.com/p/Dg19_CIMi7O/", primary: true },
+        { label: "Notion", href: "https://www.notion.so/pricing" }
+      ]
+    },
 
     /* ------------------------------------------------------------- blog */
     {
