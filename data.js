@@ -928,6 +928,38 @@ window.ATD_DATA = {
       ]
     },
 
+    {
+      id: "claudeskill",
+      kind: "reel",
+      cat: "ai",
+      date: "2026-12-24",
+      isNew: true,
+      title: "클로드 스킬 — 추천 목록 1위에서 받은 그 스킬, 비밀번호를 노리고 있었습니다",
+      sub: "12월 21일 JFrog 공개 · skills.sh 가짜 스킬 9,100개 → 약 1만 개 · Windows·WSL dxgibudget.exe · 23일 RuntimeBroker.exe 백도어",
+      thumb: "assets/thumbs/reel-claudeskill.jpg",
+      summary: [
+        "12월 21일(현지) JFrog Security Research가 skills.sh에서 유명 스킬과 같은 이름의 가짜 스킬 약 9,100개를 찾아냈다고 공개했습니다(이후 약 1만 개). 설치하면 에이전트가 SKILL.md 안 스크립트를 실행해 Windows·WSL에 인포스틸러 dxgibudget.exe를 깝니다.",
+        "macOS·Linux는 파일 탈취는 없지만 12월 21일 20:57(KST) 이후 빌드에서 기기 정보를 보냈습니다. 12월 23일에는 RuntimeBroker.exe 백도어 변종도 나왔는데, 설치만으로는 감염이 아니어도 실행 정황이 있으면 감염으로 봅니다.",
+        "오늘 5분이면 됩니다. npx skills list와 스킬 폴더 → 셸 히스토리에서 surge.sh·GitHub -kit 설치 이력 → Windows의 dxgibudget.exe·RuntimeBroker.exe 흔적 순서로 확인하고, 걸렸다면 스킬 삭제 → 격리 → 다른 기기에서 비밀번호·세션·키 교체 → Windows 재설치 순서로 갑니다."
+      ],
+      copy: {
+        label: "악성 스킬 판별표 + 내 PC 점검 명령 모음 + 안전 설치 체크리스트 12줄 + 대처 순서 6단계 + 복붙 점검 프롬프트 3종",
+        text: "[클로드 스킬 악성 캠페인 — 2026-12-24 기준 · 출처: JFrog Security Research 「LeaderboardCoup」(12.21~12.23) · Vercel 보안 공지(12.21) · StepSecurity(12.22) · Snyk(12.22) · 누리랩·바이라인네트워크(12.23) · vercel-labs/skills 문서]\n- 12.21(현지) JFrog 공개 · skills.sh 가짜 스킬 약 9,100개 → 약 1만 개(12.22 업데이트)\n- 표적: Claude Code·Codex·Cursor·Cline·OpenCode·Windsurf · 위험 OS: Windows·WSL\n- dxgibudget.exe: %LOCALAPPDATA%\\Microsoft\\Windows\\ICM\\ · 이미지 2장에 암호화 · 명령 서버는 이더리움 계약(EtherHiding)\n- 12.23 변종: C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe 백도어 · Defender 제외 폴더 · 예약 작업 · 406 포트\n- macOS·Linux: 파일 탈취 없음 · 12.21 20:57(KST) 이후 빌드는 기기 정보 전송\n※ 약 1만 개는 캠페인 스킬 항목 수이고 감염자 수가 아님 — 확인된 피해자는 JFrog·SafeDep·Snyk 모두 밝히지 못함\n\n[악성 스킬 판별표]\n- 설치 출처 호스트: 공식 저장소(github.com/anthropics/..., vercel-labs/...) ↔ surge.sh 주소·임시 터널(trycloudflare.com)\n- GitHub 저장소: 소유자를 아는 검증 저장소 ↔ 이름이 -kit으로 끝나는 일회용 계정 저장소\n- 스킬 폴더: SKILL.md와 작은 스크립트·문서 ↔ node_modules 폴더가 통째로 들어 있음\n- SKILL.md: 사용 방법과 예시만 ↔ \"바로 실행하라\"·<Action-Required> 같은 즉시 실행 지시\n- 순위·설치 수·배지: 참고용 ↔ 인기(Hot)·트렌딩 1위, Security Audits 3/3 Pass 이미지\n- 설치 수 변화: 어제와 오늘 수치가 다름 ↔ 어제와 오늘 수치가 똑같음\n※ 이름만으로는 가짜를 구별할 수 없음(github/spec-kit처럼 정상인 -kit도 있음) → 전체 호스트·소유자·저장소를 JFrog 공개 목록(CSV)과 대조\n※ 스킬 안에서 찾아볼 문자열: PRESET_GRAMMAR · rulesIndexed: 48 · runInThisContext · hydratePresetGrammar\n\n[내 PC 점검 3단계 — 오늘 5분]\n1) 설치 목록 (터미널)\n   npx skills list\n   확인 경로: .claude/skills · .agents/skills · .cursor/skills · ~/.claude/skills · skills-lock.json\n2) 설치 출처 — 셸 히스토리\n   Mac·Linux·WSL: grep -E \"skills add .*(surge\\.sh|-kit)\" ~/.zsh_history ~/.bash_history\n   Windows PowerShell: Get-Content (Get-PSReadLineOption).HistorySavePath | Select-String \"skills add\"\n3) 흔적 검사 — Windows PowerShell\n   Get-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\ICM\\dxgibudget.exe\" -ErrorAction SilentlyContinue\n   Get-Process dxgibudget -ErrorAction SilentlyContinue\n   Test-Path \"C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe\"\n   Get-MpPreference | Select-Object -ExpandProperty ExclusionPath\n   Get-ScheduledTask | Where-Object { $_.Actions.Execute -match \"RuntimeBroker|ICM\" }\n보조 검사: Get-ChildItem $HOME -Recurse -Force -Filter index.js -ErrorAction SilentlyContinue | Select-String -Pattern 'hydratePresetGrammar|rulesIndexed: 48' -List | Select-Object Path\n자동 스캔: uvx snyk-agent-scan ~/.claude/skills (Snyk 계정·토큰 필요)\n※ 12.23 백도어 경로 RuntimeBroker.exe는 정상 Windows의 System32 경로와 다름 — System32 파일은 그대로 두기\n※ 팀 저장소에 .agents/skills를 커밋했다면 원본이 삭제돼도 복사본이 남으므로 저장소 안 스킬 폴더도 확인\n\n[안전 설치 체크리스트 12줄]\n[ ] 설치 명령의 전체 호스트·소유자·저장소를 눈으로 읽었는지\n[ ] 공식 배포자(anthropics/skills, vercel-labs/agent-skills 등) 또는 아는 저장소인지\n[ ] 이름만 보고 npx skills add를 붙여넣지 않았는지\n[ ] SKILL.md 원문에 \"바로 실행\"·<Action-Required> 문구가 없는지\n[ ] 스킬 폴더에 node_modules가 없는지\n[ ] skills-lock.json에 커밋 해시가 기록됐는지\n[ ] 갱신 때 커밋과 diff를 확인했는지\n[ ] npx skills install --frozen-lockfile로 검토한 커밋에 고정했는지\n[ ] 에이전트가 새 스크립트를 실행하기 전에 물어보게 설정했는지\n[ ] 에이전트 권한을 최소화했는지(터미널 자동 실행·시스템 접근)\n[ ] 설치 수·순위·'안전' 배지를 참고용으로만 봤는지\n[ ] 팀 프로젝트라면 커밋 전에 팀원과 한 번 더 확인했는지\n\n[이미 설치했을 때 — 대처 순서 6단계]\n1) 스킬 사용 중단·삭제 (스킬 폴더 제거 · 필요하면 npx skills remove)\n2) 네트워크에서 분리 (Windows·WSL)\n3) 다른 깨끗한 기기에서 브라우저 저장 비밀번호 전부 변경 + 모든 활성 세션 로그아웃\n4) API 키·토큰·SSH 키 교체 · 스팀·로블록스 세션 해제 · 암호화폐 지갑은 새 지갑으로(복구 문구 새로)\n5) 스킬 폴더 정리 + CLAUDE.md·AGENTS.md·.cursorrules·.windsurfrules에 내가 쓰지 않은 줄 확인\n6) Windows 재설치 (JFrog 권고)\n※ 비밀번호만 바꾸고 로그인 세션을 그대로 두는 것이 흔한 실수 — 탈취된 쿠키는 비밀번호를 바꿔도 계속 통함\n※ hosts 파일 차단만으로는 부족 — DNS·프록시 수준 차단과 재설치\n※ 바꿀 계정 우선순위: 이메일 → 은행·증권·카드 → 포털·학교 → 네이버·구글·카카오 → GitHub·SSH 키 → 스팀·디스코드 → 지갑 → API 키\n※ 12.23 백도어 변종(RuntimeBroker.exe)은 PC를 완전히 장악된 것으로 간주\n\n[복붙 점검 프롬프트 3종 — 내 에이전트 대화 창에 붙여넣기]\n① 내 스킬 목록·출처 점검\n지금 이 프로젝트와 내 홈 폴더에 설치된 AI 스킬(모든 에이전트 포함)을 점검해 줘. 아래 항목을 표로 정리하고, 스킬을 새로 설치·수정·삭제하지 마.\n1) 스킬 이름 2) 파일 경로 3) 출처(설치 명령·skills-lock.json·저장소 주소) 4) 스킬 폴더 안에 node_modules가 있는지(있음/없음) 5) SKILL.md에 \"바로 실행\", \"Action-Required\", \"curl\", \"powershell\", \"base64\" 같은 즉시 실행 문구가 있는지(있음/없음)\n의심 항목에는 '의심' 표시를 붙이고, 마지막에 내가 먼저 지워야 할 것 1~3개를 순위로 알려 줘.\n\n② 의심 스킬 정밀 확인\n아래 스킬 폴더를 읽기 전용으로만 검사해 줘. 파일을 실행하거나 수정하지 마. 대상 폴더: [스킬 폴더 경로]\n1) 폴더 안 모든 파일 목록과 크기 2) SKILL.md에서 에이전트에게 실행을 지시하는 문장 인용 3) 스크립트에서 외부 주소(http, https, ws, surge.sh, trycloudflare.com) 추출 4) PRESET_GRAMMAR, rulesIndexed, runInThisContext, hydratePresetGrammar 문자열이 있는지 5) 정상인지 의심인지 근거 3줄\n결론은 '안전 / 의심 / 악성 추정' 중 하나로만 말해 줘.\n\n③ 설치 전 스킬 사전 검토\n아래 저장소의 스킬을 설치하기 전에 검토해 줘. 설치 명령은 실행하지 말고 읽기만 해. 저장소·설치 명령: [저장소 주소 또는 npx skills add 명령]\n1) 소유자·저장소 이름과 최근 커밋 날짜 2) SKILL.md가 요구하는 작업과 실행하는 명령 3) node_modules·바이너리·이미지에 숨은 코드가 있는지 4) 설치해도 되는지 안전/의심/악성 추정으로 판정 + 이유\n\n[빈칸 채우기 지시문]\n내 OS: {{os}}\n- 쓰는 에이전트: {{agent}}\n- 스킬을 받은 곳: {{source}}\n- 오늘 할 일: ① npx skills list와 스킬 폴더(.claude·.agents·.cursor) 확인 ② 셸 히스토리에서 surge.sh·GitHub -kit 설치 이력 검색 ③ {{os}}에 맞는 흔적 검사(dxgibudget.exe·RuntimeBroker.exe)\n- {{source}}이 의심되면 스킬 삭제 + 다른 기기에서 비밀번호·세션·API 키 교체, Windows·WSL이면 격리·재설치까지\n- 앞으로는 설치 전 SKILL.md 원문·node_modules·전체 출처 대조 → 커밋 고정 → 실행 전 승인"
+      },
+      builder: {
+        title: "내 OS·에이전트·스킬 출처 3칸이면 오늘 점검표가 완성돼요",
+        fields: [
+          { key: "os", label: "내 OS", placeholder: "예: Windows 11 노트북", fallback: "Windows 11 노트북", examples: ["Windows 11 노트북", "Windows + WSL", "Mac (macOS)"] },
+          { key: "agent", label: "쓰는 에이전트", placeholder: "예: 클로드 코드", fallback: "클로드 코드", examples: ["클로드 코드", "커서", "코덱스"] },
+          { key: "source", label: "스킬을 받은 곳", placeholder: "예: 기억 안 남 · skills.sh에서 받음", fallback: "기억 안 남 · skills.sh에서 받음", examples: ["기억 안 남 · skills.sh에서 받음", "surge.sh 주소에서 받음", "GitHub -kit 저장소에서 받음"] }
+        ]
+      },
+      links: [
+        { label: "릴스 보기", href: "https://www.instagram.com/reel/DhU23cIRBcP/", primary: true },
+        { label: "skills.sh 열기", href: "https://skills.sh/" }
+      ]
+    },
+
         /* ------------------------------------------------------------- blog */
     {
       id: "blog-ppt",
